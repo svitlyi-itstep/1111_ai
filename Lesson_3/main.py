@@ -8,6 +8,8 @@ just_fix_windows_console()
 console = Console()
 client = genai.Client()
 
+history = []
+
 print(" — ШІ-асистента запущено!\n")
 while True:
     user_prompt = input(" Введіть свій запит: ")
@@ -17,7 +19,8 @@ while True:
 
     prompt = (f"Оброби запит користувача: {user_prompt}.\n"
              f"При формуванні відповіді слідуй наступним правилам: \n"
-              f"{'\n'.join(rules_list)}")
+              f"{'\n'.join(rules_list)}\n"
+              f"Історія попередніх повідомлень: {history}")
 
     # Доступні моделі:
     # - gemini-3-flash-preview
@@ -27,6 +30,8 @@ while True:
         model="gemini-2.5-flash",
         contents=prompt,
     )
+
+    history.append({"prompt": user_prompt, "response": str(response.text)})
 
     print("\n")
     # print(response.text)
